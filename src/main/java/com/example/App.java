@@ -1,32 +1,23 @@
 package com.example;
 
-import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.WebElement;
-import org.openqa.selenium.support.ui.WebDriverWait;
-import org.openqa.selenium.support.ui.ExpectedConditions;
-import java.time.Duration;
+import org.openqa.selenium.chrome.ChromeOptions;
 
 public class App {
-    public static void main(String[] args) {
-        WebDriver driver = new ChromeDriver();
 
-        driver.get("https://automationexercise.com/product_details/1");
-        driver.manage().window().maximize();
+    public static void main(String[] args) throws InterruptedException {
 
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
-        
-        WebElement addToCartButton = wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector(".btn.btn-default.cart")));
-        addToCartButton.click();
+        ChromeOptions options = new ChromeOptions();
 
-        WebElement closeModalButton = wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector(".modal-close")));
-        closeModalButton.click();
+        options.addArguments("--headless");
+        options.addArguments("--no-sandbox");
+        options.addArguments("--disable-dev-shm-usage");
 
-        WebElement cartLink = wait.until(ExpectedConditions.elementToBeClickable(By.cssSelector(".shopping_cart a")));
-        cartLink.click();
+        WebDriver driver = new ChromeDriver(options);
 
-        System.out.println("Product added to the cart successfully.");
+        driver.get("https://www.google.com");
+        Thread.sleep(5000);
 
         driver.quit();
     }
