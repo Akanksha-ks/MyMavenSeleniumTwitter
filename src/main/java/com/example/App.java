@@ -1,24 +1,53 @@
 package com.example;
 
+import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.chrome.ChromeOptions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import java.time.Duration;
 
 public class App {
 
-    public static void main(String[] args) throws InterruptedException {
+    public static void main(String[] args) {
 
         ChromeOptions options = new ChromeOptions();
 
-        options.addArguments("--headless");
+        options.addArguments("--headless=new");
         options.addArguments("--no-sandbox");
         options.addArguments("--disable-dev-shm-usage");
+        options.addArguments("--disable-gpu");
+        options.addArguments("--window-size=1920,1080");
+        options.addArguments("--remote-allow-origins=*");
 
         WebDriver driver = new ChromeDriver(options);
 
-        driver.get("https://www.google.com");
-        Thread.sleep(5000);
+        try {
 
-        driver.quit();
+            driver.get("https://automationexercise.com/product_details/1");
+
+            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
+            WebElement addToCartButton = wait.until(
+                    ExpectedConditions.elementToBeClickable(By.cssSelector(".btn.btn-default.cart")));
+            addToCartButton.click();
+
+            WebElement closeModalButton = wait.until(
+                    ExpectedConditions.elementToBeClickable(By.cssSelector(".close-modal")));
+            closeModalButton.click();
+
+            WebElement cartLink = wait.until(
+                    ExpectedConditions.elementToBeClickable(By.cssSelector(".shopping_cart a")));
+            cartLink.click();
+
+            System.out.println("Product added successfully");
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        } finally {
+            driver.quit();
+        }
     }
 }
